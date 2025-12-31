@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Medical Services - Arogya Nova Hospital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#e0f2fe,#f8fafc);
+    color:#1e293b;
+}
+
+/* ================= HEADER + NAV ================= */
+   .hospital-logo {
+    width: 80px;
+    height: 80px;
+    display: block;
+    margin: 0 auto 8px auto; /* center + small gap */
+}
+header{
+    background:linear-gradient(to right,#1e40af,#3b82f6);
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.hospital-name{
+    font-size:26px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+ nav {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center; /* Center navigation items */
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            padding: 5px 10px;
+        }
+        nav a:hover {
+            color: #ffeb3b;
+            transform: scale(1.1);
+        }
+
+/* Dropdown */
+.dropdown-table{
+    position:absolute;
+    top:42px;
+    left:0;
+    background:linear-gradient(90deg,#bfdbfe,#93c5fd);
+    border-radius:8px;
+    overflow:hidden;
+    max-height:0;
+    transition:0.3s;
+    z-index:100;
+}
+
+.dropdown-table.open{
+    max-height:200px;
+}
+
+.dropdown-table table{
+    border-collapse:collapse;
+}
+
+.dropdown-table td{
+    padding:10px 14px;
+    cursor:pointer;
+}
+
+.dropdown-table tr:hover{
+    background:#60a5fa;
+    color:white;
+}
+
+/* ================= CONTENT ================= */
+.container{
+    max-width:1100px;
+    margin:40px auto;
+    padding:0 15px;
+}
+
+.section-title{
+    text-align:center;
+    color:#1e40af;
+    margin-bottom:30px;
+}
+
+/* Services cards */
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.service-card{
+    background:linear-gradient(135deg,#bfdbfe,#dbeafe);
+    padding:20px;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.service-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.service-icon{
+    font-size:38px;
+}
+
+.service-image{
+    height:120px;
+    background:#c7d2fe;
+    border-radius:10px;
+    margin:15px 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+}
+
+.service-card h3{
+    color:#1e3a8a;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:#1e40af;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:60px;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .hospital-name{font-size:22px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="ks.png" alt="Hospital Logo" class="hospital-logo" align="left">
+    <div class="hospital-name">Arogya Nova Hospital</div>
+    <nav>
+     <a href="index.html">Overview</a>
+     <a href="identity.html">Our Identity</a>
+     <a href="services.html">Medical services</a>
+     <a href="appointment.html">Appointment</a>
+     <a href="contact.html">Reach Us</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2 class="section-title">Our Medical Specialties</h2>
+
+    <div class="services">
+
+        <div class="service-card">
+            <div class="service-icon">❤️</div>
+            <h3>Cardiology</h3>
+            <div class="service-image">HEART DEPARTMENT</div>
+            <p>Complete heart care including ECG, angiography and heart surgery.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🧠</div>
+            <h3>Neurology</h3>
+            <div class="service-image">NEUROLOGY UNIT</div>
+            <p>Advanced treatment for brain and nervous system disorders.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🦴</div>
+            <h3>Orthopedics</h3>
+            <div class="service-image">ORTHOPEDIC CARE</div>
+            <p>Joint replacement, fracture care and bone treatments.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🧪</div>
+            <h3>Diagnostics</h3>
+            <div class="service-image">LAB & SCANS</div>
+            <p>MRI, CT Scan, pathology lab and advanced diagnostics.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">👶</div>
+            <h3>Pediatrics</h3>
+            <div class="service-image">CHILD CARE UNIT</div>
+            <p>Comprehensive healthcare services for infants, children, and adolescents.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">💪</div>
+            <h3>Physiotherapy</h3>
+            <div class="service-image">PHYSIOTHERAPY CENTER</div>
+            <p>Rehabilitation and physical therapy for injury recovery and mobility improvement.</p>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+© 2025 Arogya Nova Hospital | Services Page
+</footer>
+
+<script>
+function toggle(item){
+    document.querySelectorAll('.nav-item').forEach(i=>{
+        if(i!==item){
+            i.classList.remove('open');
+            i.querySelector('.dropdown-table').classList.remove('open');
+        }
+    });
+    item.classList.toggle('open');
+    item.querySelector('.dropdown-table').classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

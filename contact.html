@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Contact Us - Arogya Nova Hospital</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+    <style>
+        body {
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Gradient background color changed to blue shades as per previous pages */
+            background: linear-gradient(135deg, #c3dafe, #e0e7ff);
+            color: #1e293b;
+            padding-bottom: 40px;
+        }
+
+   .hospital-logo {
+    width: 80px;
+    height: 80px;
+    display: block;
+    margin: 0 auto 8px auto; /* center + small gap */
+}
+
+        header {
+            background: linear-gradient(to right, #1e40af, #3b82f6);
+            color: white;
+            padding: 20px 10px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hospital-name {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+         nav {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center; /* Center navigation items */
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            padding: 5px 10px;
+        }
+        nav a:hover {
+            color: #ffeb3b;
+            transform: scale(1.1);
+        }
+
+
+        .dropdown-table {
+            position: absolute;
+            top: 45px;
+            left: 0;
+            background: linear-gradient(90deg, #bfdbfe, #93c5fd);
+            border-radius: 8px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease;
+            width: max-content;
+            min-width: 160px;
+            z-index: 100;
+        }
+
+        .dropdown-table.open {
+            max-height: 200px;
+        }
+
+        .dropdown-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .dropdown-table th, .dropdown-table td {
+            padding: 10px 12px;
+            text-align: left;
+            color: #1e293b;
+            border-bottom: 1px solid #93c5fd;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .dropdown-table tr:hover {
+            background: #60a5fa;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+            .dropdown-table {
+                top: 40px;
+                min-width: 140px;
+            }
+            nav .nav-item {
+                font-size: 14px;
+                padding: 6px 10px;
+            }
+            .hospital-name {
+                font-size: 22px;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e40af;
+            margin-bottom: 30px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .contact-box {
+            background: #bbdefb;
+            border-radius: 12px;
+            padding: 25px;
+            flex: 1 1 250px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: background-color 0.3s ease;
+            cursor: default;
+            text-align: center;
+        }
+
+        .contact-box:hover {
+            background-color: #93c5fd;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+        }
+
+        .contact-box h3 {
+            margin-bottom: 15px;
+            color: #2563eb;
+        }
+
+        .contact-box p {
+            margin: 8px 0;
+            font-size: 16px;
+            color: #1e40af;
+        }
+
+        /* Map style */
+        .map-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        iframe {
+            border-radius: 12px;
+            width: 100%;
+            max-width: 700px;
+            height: 350px;
+            border: none;
+            box-shadow: 0 8px 20px rgb(0 0 0 / 0.15);
+            transition: box-shadow 0.3s ease;
+        }
+
+        iframe:hover {
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.7);
+        }
+
+        footer {
+            background: #1e40af;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 60px;
+            font-size: 14px;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+        <img src="ks.png" alt="Hospital Logo" class="hospital-logo" align="left">
+       <div class="hospital-name">Arogya Nova Hospital</div>
+      <nav>
+     <a href="index.html">Overview</a>
+     <a href="identity.html">Our Identity</a>
+     <a href="services.html">Medical services</a>
+     <a href="appointment.html">Appointment</a>
+     <a href="contact.html">Reach Us</a>
+    </nav>
+</header>
+
+
+
+<div class="container">
+    <h1>Reach Us</h1>
+    <div class="contact-info">
+        <div class="contact-box">
+            <h3>Address</h3>
+            <p>Arogya Nova Hospital
+Sector 5, Near City Care Junction,
+<br />Salt Lake, Bidhannagar,
+Kolkata, West Bengal – 700091
+India,</p>
+        </div>
+        <div class="contact-box">
+            <h3>Phone</h3>
+            <p>+91-98765-43210</p>
+            <p>+91-91234-56789</p>
+        </div>
+        <div class="contact-box">
+            <h3>Email</h3>
+            <p>contact@arogyanova.com</p>
+            <p>support@arogyanova.com</p>
+        </div>
+    </div>
+    <div class="map-container">
+        <!-- Google Maps embed iframe (dummy location) -->
+        <iframe
+            src="https://maps.google.com/maps?q=New%20Town%20City&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Arogya Nova Hospital Location">
+        </iframe>
+    </div>
+</div>
+
+<footer>
+    © 2025 Arogya Nova Hospital | Academic Project<br />
+    Designed using HTML, CSS & JavaScript
+</footer>
+
+<script>
+    // Navigation dropdown toggle
+    const navItems = document.querySelectorAll('nav .nav-item');
+
+    navItems.forEach(item => {
+        const dropdown = item.querySelector('.dropdown-table');
+        const arrow = item.querySelector('.arrow');
+
+        item.addEventListener('click', (e) => {
+            if(e.target.closest('.dropdown-table')) return;
+
+            navItems.forEach(i => {
+                if(i !== item) {
+                    i.classList.remove('open');
+                    i.querySelector('.dropdown-table').classList.remove('open');
+                }
+            });
+
+            item.classList.toggle('open');
+            dropdown.classList.toggle('open');
+        });
+    });
+
+    // Close dropdown if clicked outside nav
+    document.addEventListener('click', (e) => {
+        if(!e.target.closest('nav')) {
+            navItems.forEach(i => {
+                i.classList.remove('open');
+                i.querySelector('.dropdown-table').classList.remove('open');
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

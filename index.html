@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Arogya Nova Hospital - Overview</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <style>
+        /* ===== Basic Reset and Fonts ===== */
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(to right, #e3f2fd, #ffffff);
+            color: #333;
+        }
+
+        /* ===== Header (Updated to Center Alignment) ===== */
+        /* ===== Logo Attachment Only ===== */
+           .hospital-logo {
+    width: 80px;
+    height: 80px;
+    display: block;
+    margin: 0 auto 8px auto; /* center + small gap */
+}
+
+        header {
+            background: linear-gradient(to right, #0d47a1, #1976d2);
+            color: white;
+            padding: 20px;
+            text-align: center; /* Center align like your second page */
+        }
+        .hospital-name {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .tagline {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+        nav {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center; /* Center navigation items */
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            padding: 5px 10px;
+        }
+        nav a:hover {
+            color: #ffeb3b;
+            transform: scale(1.1);
+        }
+
+        /* ===== Hero Section (Maintained Gap) ===== */
+        .hero {
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 36px;
+            color: #0d47a1;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 18px;
+        }
+        .hero-image {
+            margin-top: 30px;
+            height: 250px;
+            background-color: #cfd8dc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 18px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== Services Section ===== */
+        .services {
+            padding: 30px 20px;
+            background: linear-gradient(to right, #e8f0fe, #ffffff);
+            margin: 40px 10px;
+            border-radius: 10px;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+        }
+        .services h2 {
+            color: #0d47a1;
+            margin-bottom: 15px;
+        }
+        .services p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 16px;
+        }
+
+        /* ===== About Section ===== */
+        .about {
+            padding: 40px 20px;
+            text-align: center;
+            max-width: 900px;
+            margin: auto;
+        }
+        .about h2 {
+            color: #0d47a1;
+            margin-bottom: 15px;
+        }
+
+        /* ===== Doctors Section ===== */
+        .doctors {
+            background-color: #f5f5f5;
+            padding: 40px 20px;
+        }
+        .doctors h2 {
+            text-align: center;
+            color: #0d47a1;
+            margin-bottom: 30px;
+        }
+        .doctor-box {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .doctor {
+            background: white;
+            padding: 20px;
+            width: 220px;
+            text-align: center;
+            border-radius: 8px;
+            transition: 0.3s;
+            box-shadow: 0 0 5px #ccc;
+        }
+        .doctor:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .doctor-image {
+            height: 120px;
+            background-color: #cfd8dc;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .doctor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== Image Slider Section (Maintained Gap) ===== */
+        .slider-section {
+            max-width: 900px;
+            margin: 50px auto;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .slider-section h2 {
+            color: #0d47a1;
+            text-align: center;
+            padding: 20px 0 10px 0;
+        }
+        .slider {
+            position: relative;
+            height: 300px;
+            background-color: #ddd;
+        }
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+        .slides img {
+            min-width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 0 0 10px 10px;
+        }
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            color: rgba(0,0,0,0.5);
+            background: rgba(255,255,255,0.7);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            line-height: 45px;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+        .arrow:hover { background: rgba(255,255,255,1); color: #0d47a1; }
+        .arrow-left { left: 10px; }
+        .arrow-right { right: 10px; }
+
+        footer {
+            background: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            .doctor-box { flex-direction: column; align-items: center; }
+            .doctor { width: 90%; }
+            .slides img { height: 200px; }
+        }
+      
+      
+    </style>
+</head>
+<body>
+      <header>
+        <img src="ks.png" alt="Hospital Logo" class="hospital-logo" align="left">
+        <div class="hospital-name">Arogya Nova Hospital</div>
+        <div class="tagline">Delivering advanced healthcare with compassion, trust and excellence.</div>
+        <nav>
+            <a href="index.html">Overview</a>
+            <a href="identity.html">Our Identity</a>
+            <a href="services.html">Medical Services</a>
+            <a href="appointment.html">Appointment</a>
+            <a href="contact.html">Reach Us</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to Arogya Nova Hospital</h1>
+        <p>
+            Arogya Nova Hospital is a multispeciality healthcare institution
+            dedicated to providing high-quality medical services through
+            advanced technology and experienced professionals.
+        </p>
+
+        <div class="hero-image">
+     <img src="loo.jpg" alt="Arogya Nova Hospital Building" />
+        </div>
+    </section>
+
+    <section class="services">
+        <h2>Our Key Services</h2>
+        <p>
+            We offer comprehensive medical care across multiple specialties including Cardiology, Orthopedics, Pediatrics, Gynecology, Neurology, Emergency Care, and advanced Diagnostic Lab Services.
+        </p>
+    </section>
+
+    <section class="about">
+        <h2>About Arogya Nova</h2>
+        <p>
+            Arogya Nova Hospital focuses on patient-centric care by combining
+            modern medical practices with ethical values, safety standards
+            and transparent healthcare delivery.
+        </p>
+    </section>
+
+    <section class="doctors">
+        <h2>Our Leading Doctors</h2>
+        <div class="doctor-box">
+            <div class="doctor">
+                <div class="doctor-image">
+                    <img src="aryan.jpg" alt="Dr. Aarav Mehta" />
+                </div>
+                <strong>Dr. Aarav Mehta</strong><br />
+                MBBS, MD<br />
+                Medical Director
+            </div>
+
+            <div class="doctor">
+                <div class="doctor-image">
+                    <img src="neha.jpg" alt="Dr. Neha Sharma" />
+                </div>
+                <strong>Dr. Neha Sharma</strong><br />
+                MBBS, MS<br />
+                Head of Clinical Services
+            </div>
+
+            <div class="doctor">
+                <div class="doctor-image">
+                    <img src="moon.jpg" alt="Dr. Rohan Verma" />
+                </div>
+                <strong>Dr. Rohan Verma</strong><br />
+                MBBS, DNB<br />
+                Senior Consultant
+            </div>
+        </div>
+    </section>
+
+    <section class="slider-section">
+        <h2>Hospital Infrastructure</h2>
+        <div class="slider">
+            <div class="slides">
+                <img src="jack.jpg" alt="Hospital Infrastructure 1" />
+                <img src="future3.jpg" alt="Hospital Infrastructure 2" />
+                <img src="future2.jpg" alt="Hospital Infrastructure 3" />
+                <img src="future1.jpg" alt="Hospital Infrastructure 4" />
+            </div>
+
+            <div class="arrow arrow-left" onclick="prevSlide()">&#8592;</div>
+            <div class="arrow arrow-right" onclick="nextSlide()">&#8594;</div>
+        </div>
+    </section>
+
+    <footer>
+        © 2025 Arogya Nova Hospital | Academic Project<br />
+        Designed using HTML, CSS & JavaScript
+    </footer>
+
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelector('.slides');
+        const slideElements = document.querySelectorAll('.slides img');
+        const totalSlides = slideElements.length;
+
+        function showSlide(index) {
+            if (index >= totalSlides) slideIndex = 0;
+            else if (index < 0) slideIndex = totalSlides - 1;
+            else slideIndex = index;
+
+            slides.style.transform = 'translateX(' + -slideIndex * 100 + '%)';
+        }
+
+        function nextSlide() { showSlide(slideIndex + 1); }
+        function prevSlide() { showSlide(slideIndex - 1); }
+
+        showSlide(slideIndex);
+    </script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>About Us - Arogya Nova Hospital</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+    <style>
+        body {
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #c3dafe, #e0e7ff);
+            color: #1e293b;
+            padding-bottom: 40px;
+        }
+   .hospital-logo {
+    width: 80px;
+    height: 80px;
+    display: block;
+    margin: 0 auto 8px auto; /* center + small gap */
+}
+
+        header {
+            background: linear-gradient(to right, #1e40af, #3b82f6);
+            color: white;
+            padding: 20px 10px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hospital-name {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        /* Navigation styles */
+         nav {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center; /* Center navigation items */
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            padding: 5px 10px;
+        }
+        nav a:hover {
+            color: #ffeb3b;
+            transform: scale(1.1);
+        }
+
+
+        /* Arrow next to nav item */
+        nav .arrow {
+            margin-left: 6px;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+            user-select: none;
+        }
+
+        /* Rotate arrow when open */
+        nav .nav-item.open > .arrow {
+            transform: rotate(90deg);
+        }
+
+        /* Dropdown table container */
+        .dropdown-table {
+            position: absolute;
+            top: 45px;
+            left: 0;
+            background: linear-gradient(90deg, #bfdbfe, #93c5fd);
+            border-radius: 8px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease;
+            width: max-content;
+            min-width: 160px;
+            z-index: 100;
+        }
+
+        /* Show dropdown */
+        .dropdown-table.open {
+            max-height: 200px; /* enough for content */
+        }
+
+        /* Table inside dropdown */
+        .dropdown-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .dropdown-table th, .dropdown-table td {
+            padding: 10px 12px;
+            text-align: left;
+            color: #1e293b;
+            border-bottom: 1px solid #93c5fd;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .dropdown-table tr:hover {
+            background: #60a5fa;
+            color: white;
+        }
+
+        /* Responsive nav for small screens */
+        @media (max-width: 600px) {
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+            .dropdown-table {
+                top: 40px;
+                min-width: 140px;
+            }
+            nav .nav-item {
+                font-size: 14px;
+                padding: 6px 10px;
+            }
+            .hospital-name {
+                font-size: 22px;
+            }
+        }
+
+        /* Container and other content styles */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e40af;
+            margin-bottom: 30px;
+        }
+
+        /* Accordion */
+        .accordion-item {
+            background: linear-gradient(90deg, #bfdbfe, #93c5fd);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 18px 20px;
+            user-select: none;
+            font-weight: 600;
+            font-size: 18px;
+            color: #1e40af;
+            position: relative;
+            transition: background-color 0.3s ease;
+        }
+        .accordion-header:hover {
+            background-color: #60a5fa;
+            color: white;
+        }
+
+        .accordion-header .icon {
+            font-size: 22px;
+            margin-right: 15px;
+            color: #2563eb;
+            flex-shrink: 0;
+        }
+
+        .accordion-header .arrow {
+            margin-left: auto;
+            transition: transform 0.3s ease;
+            font-size: 22px;
+            color: #2563eb;
+            user-select: none;
+        }
+
+        .accordion-header.active .arrow {
+            transform: rotate(90deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+            background: #e0e7ff;
+            padding: 0 20px;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #334155;
+        }
+
+        .accordion-content.open {
+            padding: 15px 20px;
+            max-height: 500px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        table, th, td {
+            border: 1px solid #93c5fd;
+        }
+        th, td {
+            padding: 8px 12px;
+            text-align: left;
+            color: #1e293b;
+        }
+        th {
+            background-color: #60a5fa;
+            color: white;
+        }
+
+        footer {
+            background: #1e40af;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="ks.png" alt="Hospital Logo" class="hospital-logo" align="left">
+    <div class="hospital-name">Arogya Nova Hospital</div>
+    <nav>
+     <a href="index.html">Overview</a>
+     <a href="identity.html">Our Identity</a>
+     <a href="services.html">Medical services</a>
+     <a href="appointment.html">Appointment</a>
+     <a href="contact.html">Reach Us</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>About Arogya Nova Hospital</h1>
+
+    <div class="accordion-item">
+        <div class="accordion-header" tabindex="0">
+            <span class="icon">🏥</span>
+            Our History
+            <span class="arrow">▶</span>
+        </div>
+        <div class="accordion-content">
+            <p>
+                Founded in 2020, Arogya Nova Hospital began with a mission to provide high-quality healthcare 
+                services to the community. We have grown steadily, incorporating the latest technology and 
+                highly qualified medical professionals to serve diverse medical needs.
+            </p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header" tabindex="0">
+            <span class="icon">👩‍⚕️</span>
+            Our Team
+            <span class="arrow">▶</span>
+        </div>
+        <div class="accordion-content">
+            <p>
+                Our hospital is proud to have a team of expert doctors, nurses, and staff. Each member 
+                is dedicated to delivering compassionate and effective medical care.
+            </p>
+            <table>
+                <tr><th>Name</th><th>Qualification</th><th>Position</th></tr>
+                <tr><td>Dr. Aarav Mehta</td><td>MBBS, MD</td><td>Medical Director</td></tr>
+                <tr><td>Dr. Neha Sharma</td><td>MBBS, MS</td><td>Head of Clinical Services</td></tr>
+                <tr><td>Dr. Rohan Verma</td><td>MBBS, DNB</td><td>Senior Consultant</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header" tabindex="0">
+            <span class="icon">⚕️</span>
+            Facilities & Services
+            <span class="arrow">▶</span>
+        </div>
+        <div class="accordion-content">
+            <p>
+                We offer a wide range of medical services including:
+            </p>
+            <ul>
+                <li>General Medicine & Outpatient Services</li>
+                <li>Emergency & Critical Care</li>
+                <li>Cardiology & Heart Surgery</li>
+                <li>Neurology & Neurosurgery</li>
+                <li>Orthopedics & Joint Replacement</li>
+                <li>Diagnostic Imaging & Lab Tests</li>
+                <li>Maternity & Childcare Services</li>
+                <li>Physiotherapy & Rehabilitation</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2025 Arogya Nova Hospital | Academic Project<br />
+    Designed using HTML, CSS & JavaScript
+</footer>
+
+<script>
+    // Accordion toggle
+    const headers = document.querySelectorAll('.accordion-header');
+
+    headers.forEach(header => {
+        header.addEventListener('click', () => {
+            const openItem = document.querySelector('.accordion-header.active');
+            if(openItem && openItem !== header) {
+                openItem.classList.remove('active');
+                openItem.nextElementSibling.classList.remove('open');
+            }
+
+            header.classList.toggle('active');
+            const content = header.nextElementSibling;
+            content.classList.toggle('open');
+        });
+    });
+
+    // Navigation dropdown toggle
+    const navItems = document.querySelectorAll('nav .nav-item');
+
+    navItems.forEach(item => {
+        const dropdown = item.querySelector('.dropdown-table');
+        const arrow = item.querySelector('.arrow');
+
+        item.addEventListener('click', (e) => {
+            // Dropdown ke andar click karne par toggle na ho
+            if(e.target.closest('.dropdown-table')) return;
+
+            // Dusre dropdowns ko band karein
+            navItems.forEach(i => {
+                if(i !== item) {
+                    i.classList.remove('open');
+                    i.querySelector('.dropdown-table').classList.remove('open');
+                }
+            });
+
+            // Is dropdown ko toggle karein
+            item.classList.toggle('open');
+            dropdown.classList.toggle('open');
+        });
+    });
+
+    // Close dropdown if clicked outside nav
+    document.addEventListener('click', (e) => {
+        if(!e.target.closest('nav')) {
+            navItems.forEach(i => {
+                i.classList.remove('open');
+                i.querySelector('.dropdown-table').classList.remove('open');
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
+
+
+
+
